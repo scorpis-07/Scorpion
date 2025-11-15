@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>scorpion tienda de ropa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: #000;
+            padding: 20px 40px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        hgroup {
+            display: flex;
+            align-items: center;
+        }
+
+        h1 {
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            text-transform: uppercase;
+        }
+
+        nav form {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        nav fieldset {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav input[type="search"] {
+            width: 100%;
+            padding: 10px 20px;
+            border: 1px solid #fff;
+            border-radius: 25px;
+            background-color: transparent;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        nav input[type="search"]::placeholder {
+            color: #999;
+        }
+
+        nav input[type="search"]:focus {
+            border: 1px solid #fff;
+            outline: none;
+        }
+
+        menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        menu a {
+            display: flex;
+            align-items: center;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #333;
+        }
+
+        main {
+            display: flex;
+            padding: 40px;
+            gap: 30px;
+        }
+
+        aside {
+            width: 250px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        aside > details > summary {
+            cursor: pointer;
+            padding: 10px 0;
+            text-transform: uppercase;
+            font-size: 16px;
+            list-style: none;
+        }
+
+        aside > details > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        aside > details > summary::before {
+            content: '▼ ';
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        aside > details[open] > summary::before {
+            content: '▼ ';
+        }
+
+        aside details details summary {
+            cursor: pointer;
+            padding: 8px 0;
+            font-size: 14px;
+            list-style: none;
+        }
+
+        aside details details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        aside details details summary::before {
+            content: '► ';
+            display: inline-block;
+            margin-right: 5px;
+            transition: transform 0.2s;
+        }
+
+        aside details details[open] summary::before {
+            content: '▼ ';
+        }
+
+        aside details {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        aside > details {
+            border: none;
+        }
+
+        aside fieldset {
+            border: none;
+            margin-top: 10px;
+        }
+
+        aside label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        article {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- TARJETAS DE PRODUCTO --- */
+
+        figure {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        /* Hover */
+        figure:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            background-color: #e8e8e8;
+        }
+
+        figure img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background-color: #e0e0e0;
+        }
+
+        figcaption {
+            padding: 15px;
+            transition: background-color 0.3s;
+        }
+
+        figure:hover figcaption {
+            background-color: #e8e8e8;
+        }
+
+        figcaption button {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            float: right;
+        }
+
+        figcaption p {
+            margin: 5px 0;
+        }
+
+        cite {
+            font-style: normal;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        data {
+            font-size: 14px;
+            color: #666;
+            display: block;
+            margin: 5px 0;
+        }
+
+        mark {
+            background-color: transparent;
+            color: #000;
+            font-size: 20px;
+        }
+
+        footer {
+            background-color: #000;
+            padding: 30px 40px;
+            margin-top: 40px;
+        }
+
+        footer menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <hgroup>
+            <a href="index.html" style="text-decoration: none;">
+    <h1>
+        <img src="icons/Scorpion.svg" alt="logo" width="40" height="40">
+        scorpion
+    </h1>
+</a>
+        </hgroup>
+
+        <form>
+            <fieldset>
+                <legend hidden>búsqueda</legend>
+                <input type="search" placeholder="¿qué buscas?" name="q">
+            </fieldset>
+        </form>
+
+        <menu>
+            <li><a href="#favoritos"><img src="icons/Heart.svg" alt="favoritos" width="24" height="24"></a></li>
+            <li><a href="#perfil"><img src="icons/person.svg" alt="perfil" width="24" height="24"></a></li>
+            <li><a href="#carrito"><img src="icons/Shopping cart.svg" alt="carrito" width="24" height="24"></a></li>
+        </menu>
+    </nav>
+</header>
+
+<main>
+
+<aside>
+    <details open>
+        <summary><strong>filtros</strong></summary>
+
+        <details open>
+            <summary><b>tipo de prenda</b></summary>
+            <form>
+                <fieldset>
+                    <legend hidden>selecciona tipo</legend>
+                    <label><input type="checkbox" name="tp1" value="camisetas">camisetas</label>
+                    <label><input type="checkbox" name="tp2" value="buzos">buzos</label>
+                    <label><input type="checkbox" name="tp3" value="shorts">shorts</label>
+                </fieldset>
+            </form>
+        </details>
+
+        <details open>
+            <summary><b>talla</b></summary>
+            <form>
+                <fieldset>
+                    <legend hidden>selecciona talla</legend>
+                    <label><input type="checkbox" name="tll1">s</label>
+                    <label><input type="checkbox" name="tll2">m</label>
+                    <label><input type="checkbox" name="tll3">l</label>
+                    <label><input type="checkbox" name="tll4">xl</label>
+                </fieldset>
+            </form>
+        </details>
+
+        <details>
+            <summary><b>color</b></summary>
+            <form>
+                <fieldset>
+                    <legend hidden>selecciona color</legend>
+                    <label><input type="checkbox" name="clr1">negro</label>
+                    <label><input type="checkbox" name="clr2">dorado</label>
+                    <label><input type="checkbox" name="clr3">gris</label>
+                    <label><input type="checkbox" name="clr4">azul</label>
+                </fieldset>
+            </form>
+        </details>
+
+        <details>
+            <summary><b>precio</b></summary>
+            <form>
+                <fieldset>
+                    <legend hidden>ordenar por precio</legend>
+                    <label><input type="radio" name="prc" value="mayor">mayor a menor</label>
+                    <label><input type="radio" name="prc" value="menor">menor a mayor</label>
+                </fieldset>
+            </form>
+        </details>
+
+    </details>
+</aside>
+
+<article>
+
+    <figure>
+        <picture>
+            <img src="assets/images/Scorpion_dt.png" alt="camiseta scorpion negro" width="300">
+        </picture>
+        <figcaption>
+            <button type="button">♡</button>
+            <p><cite>camiseta scorpion</cite></p>
+            <data value="negro">negro</data>
+            <p><strong><mark>$30</mark></strong></p>
+        </figcaption>
+    </figure>
+
+    <figure>
+        <picture>
+            <img src="assets/images/Scorpion_red.png" alt="camiseta scorpion gris" width="300">
+        </picture>
+        <figcaption>
+            <button type="button">♡</button>
+            <p><cite>camiseta scorpion</cite></p>
+            <data value="gris">gris asfalto</data>
+            <p><strong><mark>$30</mark></strong></p>
+        </figcaption>
+    </figure>
+
+    <figure>
+        <picture>
+            <img src="assets/images/Scorpion_hoodie.png" alt="buzo scorpion" width="300">
+        </picture>
+        <figcaption>
+            <button type="button">♡</button>
+            <p><cite>buzo scorpion</cite></p>
+            <data value="azul">azul oscuro</data>
+            <p><strong><mark>$55</mark></strong></p>
+        </figcaption>
+    </figure>
+
+    <figure>
+        <picture>
+            <img src="assets/images/Scorpion_compression.png" alt="element compression" width="300">
+        </picture>
+        <figcaption>
+            <button type="button">♡</button>
+            <p><cite>element compression</cite></p>
+            <data value="negro">negro</data>
+            <p><strong><mark>$35</mark></strong></p>
+        </figcaption>
+    </figure>
+
+    <figure>
+        <picture>
+            <img src="assets/images/Scorpion_Apex.png" alt="camiseta apex" width="300">
+        </picture>
+        <figcaption>
+            <button type="button">♡</button>
+            <p><cite>camiseta apex</cite></p>
+            <data value="gris">gris perla</data>
+            <p><strong><mark>$50</mark></strong></p>
+        </figcaption>
+    </figure>
+
+    <figure>
+        <picture>
+            <img src="assets/images/Scorpion_phantom.png" alt="camiseta phantom" width="300">
+        </picture>
+        <figcaption>
+            <button type="button">♡</button>
+            <p><cite>camiseta phantom</cite></p>
+            <data value="negro">negro</data>
+            <p><strong><mark>$55</mark></strong></p>
+        </figcaption>
+    </figure>
+
+</article>
+
+</main>
+
+<hr>
+
+<footer>
+    <address>
+        <nav>
+            <menu>
+                <li><a href="#soporte" rel="help">soporte</a></li>
+                <li><a href="#politica">política de envíos</a></li>
+                <li><a href="#terminos" rel="license">términos y condiciones</a></li>
+            </menu>
+        </nav>
+    </address>
+</footer>
+
+</body>
+</html>
